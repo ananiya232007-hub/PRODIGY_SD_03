@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactHub | Contact Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <header class="navbar">
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <span>Contact<span class="brand-highlight">Hub</span></span>
+            </div>
+
+            <div class="nav-status">
+                <span class="status-dot"></span>
+                Personal Contact Manager
+            </div>
+        </header>
+
+        <main class="main-content">
+
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL ADDRESS BOOK</p>
+                    <h1>Manage your <span>connections.</span></h1>
+                    <p class="welcome-text">
+                        Keep all your important contacts organised in one place.
+                    </p>
+                </div>
+
+                <div class="date-display" id="currentDate"></div>
+            </section>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">👥</div>
+                    <div>
+                        <p>Total Contacts</p>
+                        <h2 id="totalContacts">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">📧</div>
+                    <div>
+                        <p>Email Addresses</p>
+                        <h2 id="emailCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">📱</div>
+                    <div>
+                        <p>Phone Numbers</p>
+                        <h2 id="phoneCount">0</h2>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="content-grid">
+
+                <div class="panel form-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2 id="formTitle">Add New Contact</h2>
+                            <p>Enter the contact information below.</p>
+                        </div>
+                        <span class="heading-icon">✚</span>
+                    </div>
+
+                    <form id="contactForm">
+
+                        <label for="name">Full Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter full name"
+                            maxlength="60"
+                            required
+                        >
+
+                        <label for="phone">Phone Number</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter phone number"
+                            maxlength="15"
+                            required
+                        >
+
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="example@email.com"
+                            maxlength="100"
+                            required
+                        >
+
+                        <button type="submit" class="primary-btn" id="saveBtn">
+                            + Add Contact
+                        </button>
+
+                        <button type="button" class="cancel-btn hidden" id="cancelBtn">
+                            Cancel Editing
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="panel contacts-panel">
+
+                    <div class="contacts-heading">
+                        <div>
+                            <h2>My Contacts</h2>
+                            <p>Your saved contact directory</p>
+                        </div>
+
+                        <span class="contact-badge" id="contactBadge">0 Contacts</span>
+                    </div>
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search by name, phone or email..."
+                        >
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>CONTACT</th>
+                                    <th>PHONE</th>
+                                    <th>EMAIL</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="contactTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-icon">📒</div>
+                        <h3>No contacts yet</h3>
+                        <p>Add your first contact to get started.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>CONTACTHUB © 2026 | KEEP YOUR CONNECTIONS CLOSE</p>
+        </footer>
+
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
